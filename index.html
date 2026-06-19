@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 资料整理与索引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fcfcfc;
+      color: #1e1e1e;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 720px;
+      width: 100%;
+    }
+
+    /* hero */
+    .hero {
+      margin: 4rem 0 3rem;
+      border-bottom: 1px solid #eaeaea;
+      padding-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 450;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero .sub {
+      font-size: 1rem;
+      color: #5a5a5a;
+      max-width: 32em;
+    }
+
+    /* section spacing */
+    section {
+      margin: 2.8rem 0;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 480;
+      margin: 1.2rem 0 0.4rem;
+      color: #2a2a2a;
+    }
+
+    p, li {
+      color: #333;
+      font-size: 0.98rem;
+      margin-bottom: 0.7rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      list-style: none;
+    }
+
+    ul li::before {
+      content: "· ";
+      color: #888;
+      font-weight: 300;
+    }
+
+    /* 特点卡片（优势区） */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.5rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .feature-item {
+      background: #f6f6f6;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .feature-item span {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* faq 摘要 */
+    .faq-group {
+      margin-top: 0.5rem;
+    }
+
+    .faq-q {
+      font-weight: 480;
+      margin-top: 0.8rem;
+      margin-bottom: 0.1rem;
+      color: #1a1a1a;
+    }
+
+    .faq-a {
+      margin-left: 0.4rem;
+      color: #3f3f3f;
+    }
+
+    /* 底部 */
+    .footer-note {
+      margin: 4rem 0 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eaeaea;
+      font-size: 0.9rem;
+      color: #6a6a6a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .footer-note a {
+      color: #2b2b2b;
+      text-decoration: none;
+      border-bottom: 1px dotted #aaa;
+    }
+
+    .footer-note a:hover {
+      border-bottom-color: #000;
+    }
+
+    /* 响应式 */
+    @media (max-width: 560px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 内嵌链接样式 */
+    .inline-link {
+      color: #1e1e1e;
+      text-decoration: underline;
+      text-decoration-color: #c2c2c2;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s;
+    }
+    .inline-link:hover {
+      text-decoration-color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- hero -->
+    <div class="hero">
+      <h1>资料整理与索引<br>爱游戏</h1>
+      <div class="sub">
+        围绕游戏信息归档、分类查阅与资源线索，提供相对克制的检索路径。<br>
+        以下内容基于静态页面索引思路展开，并非聚合平台，仅为结构化的条目梳理。
+      </div>
+    </div>
+
+    <!-- 介绍区 —— 说明索引逻辑 -->
+    <section>
+      <h2>索引逻辑简述</h2>
+      <p>整个站点围绕游戏相关条目建立分层目录：按题材、年代、机制、平台做初步归类。每个条目只保留名称、发行信息（如有）、简短描述以及一个来源链接。不收录修改器、破解资源或未经授权的第三方分发地址。</p>
+      <p>当前收录约两百余条目的基本信息，类型覆盖单机、协作、解谜、模拟经营等常见分类。部分条目附有社区讨论存档或开发者公开访谈的转述摘要。</p>
+      <p>站点本身不提供下载或在线游玩，仅作为文字索引，帮助快速定位感兴趣的内容方向。你可以通过 <a href="https://officiali-game.com.cn" class="inline-link">爱游戏</a> 的站内搜索或分类标签筛选条目。</p>
+    </section>
+
+    <!-- 优势区 —— 特点卡片 -->
+    <section>
+      <h2>索引特点</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>条目筛选</strong>
+          <span>优先保留具有公开来源或实体发行信息的内容，未经验证的传闻不录入。</span>
+        </div>
+        <div class="feature-item">
+          <strong>静态结构</strong>
+          <span>纯 HTML 页面，无数据库依赖，可离线浏览全部索引条目。</span>
+        </div>
+        <div class="feature-item">
+          <strong>低噪排版</strong>
+          <span>信息层级清晰，无弹窗、无悬浮广告，专注文字检索。</span>
+        </div>
+        <div class="feature-item">
+          <strong>定期更新</strong>
+          <span>每月合并一次收录请求，按条目完整度补充或修正描述。</span>
+        </div>
+      </div>
+      <p style="margin-top: 0.8rem; font-size: 0.92rem; color: #5a5a5a;">以上特点均围绕资料整理本身，不涉及排名、评分或推荐体系。</p>
+    </section>
+
+    <!-- 说明区 —— 使用场景 / 整理范围 -->
+    <section>
+      <h2>整理范围与使用场景</h2>
+      <p>主要面向以下三类需求：</p>
+      <ul>
+        <li>回顾某时期作品时，快速查阅同类型或同开发组的其他作品名称。</li>
+        <li>撰写游戏相关文字（怀旧杂谈、机制分析）时需要核对发行年份和平台。</li>
+        <li>希望避开商业推广信息，只看到相对中立的条目摘要。</li>
+      </ul>
+      <p>资料来源包括：开发者官网存档、数字商店公开页面、已停刊的游戏杂志扫描索引（仅保留文字信息）。部分条目参考了 Wikipedia 中文版，但做了精简与去广告处理。</p>
+      <p>如果你发现自己熟悉的作品未被收录，或描述有明显事实错误，可以通过站点底部邮件地址（在页面页脚中）提交修正建议。条目更新不设优先级，但会逐条核实。</p>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <section>
+      <h2>FAQ 摘要</h2>
+      <div class="faq-group">
+        <div class="faq-q">是否包含手游 / 页游条目？</div>
+        <div class="faq-a">收录少量具有实体发行或已确认停服的页游与手游，以文字存档为主要目的。非营利性运营的独立手游也在收录范围内。</div>
+
+        <div class="faq-q">索引中为什么没有评分或推荐语？</div>
+        <div class="faq-a">避免主观评价干扰检索目的。如果你想了解某款作品的社区反馈，可以在条目中找到相关讨论存档的外部链接。</div>
+
+        <div class="faq-q">页面会一直保持静态吗？</div>
+        <div class="faq-a">计划保持纯静态结构，不引入后端或评论系统。所有更新通过替换 HTML 文件完成。</div>
+
+        <div class="faq-q">我能否复制条目用于个人整理？</div>
+        <div class="faq-a">可以。条目本身为事实性信息汇编，不受额外限制。但若引用时需要保留来源标识（条目中已注明）。</div>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.91rem; color: #5c5c5c;">更多问题请参阅站内专门 FAQ 页面（在首页导航栏中）。</p>
+    </section>
+
+    <!-- 底部链接 -->
+    <div class="footer-note">
+      <span>资料索引 · <a href="https://officiali-game.com.cn" class="inline-link">爱游戏</a></span>
+      <span>条目建议 / 纠错 · 站内邮件</span>
+    </div>
+
+  </div>
+</body>
+</html>
