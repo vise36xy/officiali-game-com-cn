@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>中彩网 · 数据查询与资讯平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f9fc;
+            color: #1e2b3c;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* 主视觉 Hero */
+        .hero {
+            background: linear-gradient(145deg, #e4f0f7 0%, #d3e8f0 100%);
+            border-radius: 40px 40px 24px 24px;
+            padding: 44px 28px 36px;
+            margin-bottom: 36px;
+            box-shadow: 0 8px 20px rgba(48, 102, 120, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -30px;
+            width: 160px;
+            height: 160px;
+            background: rgba(0, 150, 136, 0.08);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #164a5c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: #247a6b;
+            color: #f0fcf8;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 4px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #2b5c6b;
+            max-width: 640px;
+            margin-bottom: 28px;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            background: rgba(34, 119, 102, 0.12);
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #155f50;
+        }
+
+        /* 网格卡片系统 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin: 32px 0 28px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 26px 20px 22px;
+            box-shadow: 0 6px 18px rgba(44, 80, 88, 0.06);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(65, 145, 136, 0.10);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(16, 85, 80, 0.08);
+            border-color: #2b9b8a;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: #247a6b;
+            background: #def3f0;
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #154b4b;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #3d5a66;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .card .meta-tag {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: #5f7d89;
+            background: #ecf6f4;
+            padding: 4px 12px;
+            border-radius: 40px;
+            align-self: flex-start;
+        }
+
+        /* 适合人群 水平卡片 */
+        .audience-section {
+            background: #eef6f9;
+            border-radius: 30px;
+            padding: 24px 24px 18px;
+            margin: 10px 0 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px 28px;
+        }
+
+        .audience-label {
+            font-weight: 500;
+            color: #1b5c57;
+            background: #d7ece8;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .audience-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+        }
+
+        .audience-items span {
+            background: white;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #1b4b4b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid #cfe2e6;
+        }
+
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: white;
+            border-radius: 30px;
+            padding: 28px 28px 24px;
+            margin: 22px 0 32px;
+            border-left: 6px solid #2b9b8a;
+            box-shadow: 0 4px 14px rgba(20, 70, 70, 0.04);
+        }
+
+        .link-paragraph p {
+            font-size: 1rem;
+            color: #1f3f48;
+            margin-bottom: 12px;
+        }
+
+        .link-paragraph a {
+            color: #1b7e6b;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #aed9d1;
+            transition: border 0.15s;
+        }
+
+        .link-paragraph a:hover {
+            border-bottom-color: #1b7e6b;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px 20px;
+            background: #f3faff;
+            padding: 22px 20px;
+            border-radius: 28px;
+            margin: 28px 0 20px;
+        }
+
+        .faq-item {
+            padding: 12px 6px 6px 18px;
+            border-left: 4px solid #399e8c;
+        }
+
+        .faq-item .q {
+            font-weight: 550;
+            color: #124c46;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+
+        .faq-item .a {
+            color: #44646f;
+            font-size: 0.9rem;
+        }
+
+        /* 提示条 */
+        .notice-strip {
+            background: #deeceb;
+            border-radius: 60px;
+            padding: 12px 22px;
+            color: #215b52;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 18px 0 8px;
+        }
+
+        .notice-strip strong {
+            font-weight: 600;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 16px 0 6px;
+            color: #54808c;
+            font-size: 0.85rem;
+            border-top: 1px solid #cde0e3;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 14px; }
+            .hero h1 { font-size: 1.7rem; }
+            .hero { padding: 30px 18px 26px; }
+            .card-grid { gap: 14px; }
+            .card { padding: 20px 16px; }
+            .audience-section { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .faq-summary { padding: 16px; }
+            .link-paragraph { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 主视觉 -->
+    <div class="hero">
+        <h1>
+            📊 中彩·数据站
+            <span>信息卡片式</span>
+        </h1>
+        <p>快速识别数据用途，聚焦开奖结果、统计走势与实用工具 —— 所有内容围绕彩票信息查询展开，干净直接。</p>
+        <div class="hero-tagline">📌 面向普通用户与数据分析爱好者</div>
+    </div>
+
+    <!-- 用途卡片 : 三个核心方向 -->
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon">📈</div>
+            <h3>开奖动态</h3>
+            <p>每日更新的开奖号码、奖级详情与历史对比，省去反复查找的麻烦。</p>
+            <span class="meta-tag">实时 · 多彩种</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>走势与统计</h3>
+            <p>号码频率、冷热分布、基本走势图，辅助观察数据规律，不预测、不引导。</p>
+            <span class="meta-tag">可视化 · 免费</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧰</div>
+            <h3>查询工具</h3>
+            <p>奖期检索、中奖条件速查、计算器，适合日常核对与信息整理。</p>
+            <span class="meta-tag">轻量 · 实用</span>
+        </div>
+    </div>
+
+    <!-- 适合人群 水平区域 -->
+    <div class="audience-section">
+        <span class="audience-label">👥 适合这样的人群</span>
+        <div class="audience-items">
+            <span>习惯自己核对号码的购彩者</span>
+            <span>数据爱好者</span>
+            <span>偶尔查询开奖的普通用户</span>
+            <span>研究彩票统计规律的分析者</span>
+        </div>
+        <div style="font-size:0.88rem; color:#3f7171; margin-left:auto;">信息透明 · 不设门槛</div>
+    </div>
+
+    <!-- 自然链接段落 (嵌入句子) -->
+    <div class="link-paragraph">
+        <p>
+            如果你只是想快速了解某个彩种的历史开奖，或者想对照一下自己手中的号码，那么 <a href="https://data-zhcw.com">中彩网</a> 提供的数据模块会是一个不错的起点。页面结构清晰，数据按日期、期号排列，减少无关干扰。
+        </p>
+        <p>
+            不少用户反馈，他们把 <a href="https://data-zhcw.com">中彩网</a> 当作日常核对的第一站，因为信息更新稳定，而且走势图表可以自由查看，无需登录。站内也整合了多种彩种的基础资料，方便对比。
+        </p>
+        <p style="margin-bottom: 0;">
+            当然，任何数据平台都只是信息呈现，并不代表中奖建议。保持理性，把查询当作一种参考，你会用得更加从容。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要 三问 -->
+    <div class="faq-summary">
+        <div class="faq-item">
+            <span class="q">❓ 数据来源可靠吗？</span>
+            <span class="a">平台汇总官方发布信息，并做结构化整理，但最终以彩票发行机构公告为准。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">❓ 需要注册吗？</span>
+            <span class="a">目前核心数据功能无需注册登录，直接浏览即可。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">❓ 是否包含预测？</span>
+            <span class="a">不提供任何预测、推荐或中奖暗示，仅做历史数据与统计展示。</span>
+        </div>
+    </div>
+
+    <!-- 提示条 -->
+    <div class="notice-strip">
+        <span>💡</span>
+        <span><strong>小提示：</strong> 开奖数据一般在晚间或次日早晨更新，建议避开高峰时段查询，体验更流畅。如果你对走势图感兴趣，可以多利用筛选功能查看不同期段。</span>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <span>提供数据参考 · 理性使用 · 信息源自公开渠道</span>
+    </div>
+
+</div>
+</body>
+</html>
